@@ -1,0 +1,82 @@
+# CaWrite
+
+一个贴在桌面上的画笔。按一下热键，整个屏幕变成可以写字画线的透明画布；再按一下，笔迹消失、鼠标照常操作电脑。适合临时圈个重点、给同事指个位置，写完就走，没有文件、没有工程、不用保存。
+
+Windows 10/11，支持多显示器。
+
+## 快速开始
+
+不想装 .NET 就直接下载 [Releases](../../releases) 里的 `CaWrite.exe`，双击运行。它是一个自包含的单文件，不需要额外运行时。第一次启动会在同目录生成 `config.json`。
+
+想自己编译的话，机器上需要 .NET 8 SDK：
+
+```powershell
+git clone <你的仓库地址>
+cd ca_write
+.\publish.ps1
+```
+
+产物在 `publish/CaWrite.exe`。
+
+## 怎么用
+
+| 操作 | 效果 |
+| --- | --- |
+| `Ctrl+Alt+Q` | 在待机 / 绘画 / 穿透之间切换 |
+| 按住鼠标左键拖动 | 画线 |
+| 按住鼠标右键拖动 | 当橡皮擦，擦掉笔迹经过的部分 |
+| 数字键 `1` 到 `7` | 换颜色，屏幕上会闪一个当前色的圆点 |
+| `Ctrl+Z` | 撤销上一步，一次右键拖动算一步 |
+| `Esc` | 退出绘画，默认同时清空笔迹 |
+
+"穿透"是这套东西的关键。在这个状态下笔迹还留在屏幕上，但鼠标可以正常点下面的程序。再按一次热键回到绘画，`Esc` 才真正收起画布。
+
+托盘图标右键有菜单：开始 / 暂停绘画、开机自启、退出。双击图标等同于按热键。
+
+## 配置
+
+改 `CaWrite.exe` 同目录的 `config.json`，保存后重启程序生效。
+
+```json
+{
+  "ToggleHotkey": "Ctrl+Alt+Q",
+  "ClearOnEscape": true,
+  "AutoStart": true,
+  "PenColor": "#FF3B30",
+  "PenPalette": ["#FF3B30", "#FF9500", "#FFD60A", "#34C759", "#0A84FF", "#BF5AF2", "#1C1C1E"],
+  "PenWidth": 3,
+  "EraserWidth": 18
+}
+```
+
+热键写法是修饰键加按键，修饰键认 `Ctrl` / `Alt` / `Shift` / `Win`。按键可以是单个字母、数字、`F1` 到 `F24`，或者 `esc`、`space`、`tab` 这些名字。注册失败时托盘会弹提示，改完配置重启就行。
+
+`PenWidth` 和 `EraserWidth` 的单位都是 DIP，96 DPI 下就是像素。`EraserWidth` 是橡皮圆圈的直径；光标画多大，就擦多大，两者用的是同一个数。笔迹只存在内存里，退出即丢。
+
+## 从源码构建
+
+项目是 .NET 8 的 WPF 程序，同时用了 WinForms 做托盘和屏幕枚举。用 Visual Studio 打开 `CaWrite.sln` 就能调试，或者命令行：
+
+```powershell
+dotnet build CaWrite.sln -c Debug
+```
+
+单文件发布用 `publish.ps1`，它等价于：
+
+```powershell
+dotnet publish src/CaWrite/CaWrite.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:PublishReadyToRun=true -o publish
+```
+
+没有开裁剪，因为 WPF 和 WinForms 依赖反射，裁掉会出问题。也没有开单文件压缩，那个选项省体积但拖慢启动，对一个随手打开的工具不划算。
+
+## 代码怎么分的
+
+`Core` 里是纯数据：笔画、文档、笔色状态，不引用任何 UI 类型。`Rendering` 只管把笔画画出来，其中 `StrokeClipper` 是一段纯几何代码，负责擦除时把一笔切成几段。`Overlay` 管那层透明置顶窗口、输入语义和色点提示。`Input` 是全局热键和托盘，`Platform` 收着所有 Win32 调用，`App` 是三态状态机。
+
+撤销用的是快照式历史栈。画一笔、擦一次、清空各记一步；擦除按手势合并，按住右键拖多远都只算一步，一次 `Ctrl+Z` 全部还原。
+
+日志写在 `%LOCALAPPDATA%\CaWrite\logs`，程序闪退时先看这里。
+
+## 许可
+
+见 [LICENSE](LICENSE)。

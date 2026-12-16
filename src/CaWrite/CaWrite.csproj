@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyName>CaWrite</AssemblyName>
+    <RootNamespace>CaWrite</RootNamespace>
+    <Product>CaWrite</Product>
+    <AssemblyTitle>CaWrite</AssemblyTitle>
+    <Version>0.1.0</Version>
+    <!-- 本项目以 WPF 为窗口基础，DPI 由 app.manifest 的 PerMonitorV2 统一声明；
+         WinForms 分析器建议的 ApplicationHighDpiMode 不适用于当前入口。 -->
+    <NoWarn>$(NoWarn);WFAC010</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms 的隐式 using 会与 WPF 的 Point / MouseEventArgs / KeyEventArgs 撞名。 -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+</Project>
