@@ -79,6 +79,10 @@ Undo is a snapshot history stack. Drawing a stroke, erasing, and clearing each r
 
 Logs go to `%LOCALAPPDATA%\CaWrite\logs`. Look there if the app ever crashes.
 
+## Support
+
+If CaWrite is useful to you, a star on the repo is the easiest way to show it. Issues are welcome too, whether it is a bug you hit or a feature you want.
+
 ## License
 
 MIT. See [LICENSE](LICENSE).

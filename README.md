@@ -81,6 +81,10 @@ dotnet publish src/CaWrite/CaWrite.csproj -c Release -r win-x64 --self-contained
 
 日志写在 `%LOCALAPPDATA%\CaWrite\logs`，程序闪退时先看这里。
 
+## 支持
+
+如果 CaWrite 对你有用，去仓库页面点个 star 就是最好的支持。也欢迎提 issue 说你遇到的问题，或者你想要的功能。
+
 ## 许可
 
 见 [LICENSE](LICENSE)。
