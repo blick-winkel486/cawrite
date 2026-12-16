@@ -8,3 +8,6 @@
 *.ps1 text eol=crlf
 *.config text eol=crlf
 *.manifest text eol=crlf
+
+# 发布辅助脚本不计入 GitHub 语言统计，避免主语言被误判为 PowerShell
+publish.ps1 linguist-generated=true

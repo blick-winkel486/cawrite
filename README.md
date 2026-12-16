@@ -1,8 +1,12 @@
 # CaWrite
 
-一个贴在桌面上的画笔。按一下热键，整个屏幕变成可以写字画线的透明画布；再按一下，笔迹消失、鼠标照常操作电脑。适合临时圈个重点、给同事指个位置，写完就走，没有文件、没有工程、不用保存。
+[English](README.en.md) | 中文
 
-Windows 10/11，支持多显示器。
+CaWrite is a lightweight Windows desktop annotation tool. A hotkey turns your whole screen into a transparent drawing canvas; another hotkey makes the overlay click-through so your mouse works normally on the apps underneath, with your ink still visible. It is built for quick, throwaway annotation: circle something, point at a spot on screen, then press Esc and walk away. No files, no projects, no saving.
+
+一个贴在桌面上的画笔。按一下热键，整个屏幕变成可以写字画线的透明画布；再按一下，笔迹留在屏幕上、鼠标照常操作下面的程序。适合临时圈个重点、给同事指个位置，写完就走。
+
+Windows 10/11，支持多显示器。用 .NET 8 / WPF 写成，Release 提供无需安装运行时的单文件 exe。
 
 ## 快速开始
 
