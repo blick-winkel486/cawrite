@@ -2,9 +2,9 @@
 
 [中文](README.md) | English
 
-CaWrite is a lightweight Windows desktop annotation tool. A hotkey turns your whole screen into a transparent drawing canvas; another hotkey makes the overlay click-through so your mouse works normally on the apps underneath, with your ink still visible. It is built for quick, throwaway annotation: circle something, point at a spot on screen, then press Esc and walk away. No files, no projects, no saving.
+CaWrite is a Windows desktop annotation tool. A hotkey brings up a transparent canvas you can draw on; another hotkey switches to pass-through mode, where the ink stays on screen but the mouse works on the apps underneath. Good for circling a point, showing a colleague where to look, or marking something during a demo. Esc puts the canvas away. Ink lives only in memory and is gone when you quit, so there are no files or save prompts.
 
-Windows 10/11, multi-monitor supported. Built with .NET 8 and WPF; the Release ships a single-file exe that needs no installed runtime.
+Windows 10/11, multi-monitor supported. Built with .NET 8 and WPF; the Release is a single-file exe with no runtime to install.
 
 ## Quick start
 
@@ -24,14 +24,14 @@ The result is `publish/CaWrite.exe`.
 
 | Action | Effect |
 | --- | --- |
-| `Ctrl+Alt+Q` | Cycle standby / drawing / pass-through |
+| `Ctrl+Alt+Q` | Cycle standby → drawing → pass-through → drawing |
 | Hold left mouse button and drag | Draw a stroke |
 | Hold right mouse button and drag | Eraser, removes the ink it passes over |
 | Number keys `1` to `7` | Switch color; a dot flashes at the cursor |
 | `Ctrl+Z` | Undo the last step; one right-button drag counts as one step |
-| `Esc` | Leave drawing mode, clearing the ink by default |
+| `Esc` | Only works in drawing mode: clears the ink and hides the canvas |
 
-Pass-through is the point of the whole thing. Ink stays on screen, but the mouse clicks through to the app underneath. Press the hotkey again to resume drawing, and Esc to finally put the canvas away.
+`Ctrl+Alt+Q` is the one to remember. Bring up the canvas, draw a few strokes, then press it again for pass-through: the ink stays put while the mouse clicks through to open a file or flip a slide. Press it once more to keep annotating, then Esc to put everything away.
 
 Right-click the tray icon for a menu: start / pause drawing, run at startup, exit. Double-clicking the icon is the same as the hotkey.
 

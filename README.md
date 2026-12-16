@@ -2,21 +2,21 @@
 
 [English](README.en.md) | 中文
 
-CaWrite is a lightweight Windows desktop annotation tool. A hotkey turns your whole screen into a transparent drawing canvas; another hotkey makes the overlay click-through so your mouse works normally on the apps underneath, with your ink still visible. It is built for quick, throwaway annotation: circle something, point at a spot on screen, then press Esc and walk away. No files, no projects, no saving.
+CaWrite 是一个 Windows 桌面批注工具。按热键唤起一层透明画布，可以直接在屏幕上写字画线；再按一次切到穿透模式，笔迹留在原地，鼠标照常操作下面的程序。适合临时圈重点、给同事指位置、演示时做标记。按 Esc 收起画布，笔迹只存在内存里，退出即丢，没有文件和保存流程。
 
-一个贴在桌面上的画笔。按一下热键，整个屏幕变成可以写字画线的透明画布；再按一下，笔迹留在屏幕上、鼠标照常操作下面的程序。适合临时圈个重点、给同事指个位置，写完就走。
+Windows 10/11，支持多显示器。用 .NET 8 和 WPF 写成，Release 提供单文件 exe，不需要装运行时。
 
-Windows 10/11，支持多显示器。用 .NET 8 / WPF 写成，Release 提供无需安装运行时的单文件 exe。
+CaWrite is a lightweight Windows desktop annotation tool. A hotkey turns your whole screen into a transparent drawing canvas; another hotkey makes the overlay click-through, so the mouse works on the apps underneath while your ink stays visible. Built for quick, throwaway annotation. No files, no saving.
 
 ## 快速开始
 
-不想装 .NET 就直接下载 [Releases](../../releases) 里的 `CaWrite.exe`，双击运行。它是一个自包含的单文件，不需要额外运行时。第一次启动会在同目录生成 `config.json`。
+从 [Releases](../../releases) 下载 `CaWrite.exe`，双击运行就行。它是自包含单文件，不需要装 .NET。第一次启动会在 exe 旁边生成 `config.json`。
 
-想自己编译的话，机器上需要 .NET 8 SDK：
+想自己编译，需要 .NET 8 SDK：
 
 ```powershell
-git clone <你的仓库地址>
-cd ca_write
+git clone https://github.com/blick-winkel486/cawrite.git
+cd cawrite
 .\publish.ps1
 ```
 
@@ -26,14 +26,14 @@ cd ca_write
 
 | 操作 | 效果 |
 | --- | --- |
-| `Ctrl+Alt+Q` | 在待机 / 绘画 / 穿透之间切换 |
+| `Ctrl+Alt+Q` | 待机 → 绘画 → 穿透 → 绘画，循环切换 |
 | 按住鼠标左键拖动 | 画线 |
-| 按住鼠标右键拖动 | 当橡皮擦，擦掉笔迹经过的部分 |
-| 数字键 `1` 到 `7` | 换颜色，屏幕上会闪一个当前色的圆点 |
+| 按住鼠标右键拖动 | 橡皮擦，擦掉笔迹经过的部分 |
+| 数字键 `1` 到 `7` | 换颜色，光标处闪一个当前色的圆点 |
 | `Ctrl+Z` | 撤销上一步，一次右键拖动算一步 |
-| `Esc` | 退出绘画，默认同时清空笔迹 |
+| `Esc` | 只在绘画态生效：清空笔迹并收起画布 |
 
-"穿透"是这套东西的关键。在这个状态下笔迹还留在屏幕上，但鼠标可以正常点下面的程序。再按一次热键回到绘画，`Esc` 才真正收起画布。
+`Ctrl+Alt+Q` 是核心。召唤出画布后画几笔，再按一次进入穿透：笔迹还在屏幕上，鼠标却能照常点下面的程序，比如打开一个文件、翻一页 PPT。再按一次回到绘画继续标注，画完按 `Esc` 收起。
 
 托盘图标右键有菜单：开始 / 暂停绘画、开机自启、退出。双击图标等同于按热键。
 
